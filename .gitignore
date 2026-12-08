@@ -1,0 +1,27 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Build dell'eseguibile (PyInstaller / auto-py-to-exe):
+# l'exe si pubblica come zip nella Release, non nel codice
+build/
+dist/
+output/
+*.spec
+*.spec.bak
+*.exe
+*.zip
+
+# Editor
+.idea/
+.vscode/
+
+# Windows
+Thumbs.db
+desktop.ini
+
+# Varie
+*.log
+~$*
