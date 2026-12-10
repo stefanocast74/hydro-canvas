@@ -1,0 +1,107 @@
+{
+  "metadata": {
+    "version": "1.0",
+    "description": "Hydraulic network model",
+    "mesh_dt": 0.045454545454545456
+  },
+  "nodes": [
+    {
+      "id": 1,
+      "type": "WaterTank",
+      "name": "UpstreamReservoir",
+      "x": 150.0,
+      "y": 250.0,
+      "properties": {
+        "Water Level (m.asl)": "700.0",
+        "Elevation (m)": "700.0"
+      }
+    },
+    {
+      "id": 2,
+      "type": "SurgeTank",
+      "name": "SurgeTank_2",
+      "x": 500.0,
+      "y": 250.0,
+      "properties": {
+        "A_tank (m²)": "38.48",
+        "A_orif (m²)": "38.48",
+        "K_in (-)": "0.0",
+        "K_out (-)": "0.0",
+        "Elevation (m)": "700.0",
+        "wc_inertia": false
+      }
+    },
+    {
+      "id": 3,
+      "type": "Valve",
+      "name": "Valve_3",
+      "x": 659.0,
+      "y": 408.0,
+      "properties": {
+        "Kv": "368.0",
+        "D [m]": "2.52",
+        "Elevation (m)": "0.0",
+        "Exponent N [-]": "2.0",
+        "T_start [s]": "0.0",
+        "T_stroke [s]": "2.1",
+        "y(to) [-]": "1.0",
+        "y(t1) [-]": "0.0",
+        "Exponent M [-]": "0.75",
+        "stroke_law": "stroking law: power",
+        "Cv_poly": ""
+      }
+    },
+    {
+      "id": 4,
+      "type": "WaterTank",
+      "name": "DownstreamReservoir",
+      "x": 768.0,
+      "y": 408.0,
+      "properties": {
+        "Water Level (m.asl)": "0.0",
+        "Elevation (m)": "0.0"
+      }
+    }
+  ],
+  "pipes": [
+    {
+      "id": 1,
+      "node_out_id": 1,
+      "node_in_id": 2,
+      "diameter_m": 3.57,
+      "length_m": 5000.0,
+      "manning": 0.01,
+      "wave_speed": 1100.0,
+      "wave_speed_design": 1100.0,
+      "H_to": 700.0,
+      "Q_to": 0.0,
+      "N": 101
+    },
+    {
+      "id": 2,
+      "node_out_id": 2,
+      "node_in_id": 3,
+      "diameter_m": 2.52,
+      "length_m": 1100.0,
+      "manning": 0.01,
+      "wave_speed": 1100.0,
+      "wave_speed_design": 1100.0,
+      "H_to": 350.0,
+      "Q_to": 0.0,
+      "N": 23
+    },
+    {
+      "id": 3,
+      "node_out_id": 3,
+      "node_in_id": 4,
+      "diameter_m": 10.0,
+      "length_m": 100.0,
+      "manning": 0.0,
+      "wave_speed": 1100.0,
+      "wave_speed_design": 1100.0,
+      "H_to": 0.0,
+      "Q_to": 0.0,
+      "N": 3
+    }
+  ]
+}

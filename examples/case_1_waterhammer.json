@@ -1,0 +1,79 @@
+{
+  "metadata": {
+    "version": "1.0",
+    "description": "Hydraulic network model",
+    "mesh_dt": 0.008333333333333333
+  },
+  "nodes": [
+    {
+      "id": 1,
+      "type": "WaterTank",
+      "name": "UpstreamReservoir",
+      "x": 193.0,
+      "y": 97.0,
+      "properties": {
+        "Water Level (m.asl)": "150.0",
+        "Elevation (m)": "150.0"
+      }
+    },
+    {
+      "id": 2,
+      "type": "Valve",
+      "name": "Valve_2",
+      "x": 500.0,
+      "y": 250.0,
+      "properties": {
+        "Kv": "476.0",
+        "D [m]": "0.5",
+        "Elevation (m)": "0.0",
+        "Exponent N [-]": "2.0",
+        "T_start [s]": "0.0",
+        "T_stroke [s]": "2.1",
+        "y(to) [-]": "1.0",
+        "y(t1) [-]": "0.0",
+        "Exponent M [-]": "0.75",
+        "stroke_law": "stroking law: power",
+        "Cv_poly": ""
+      }
+    },
+    {
+      "id": 3,
+      "type": "WaterTank",
+      "name": "DownstreamReservoir",
+      "x": 642.0,
+      "y": 250.0,
+      "properties": {
+        "Water Level (m.asl)": "0.0",
+        "Elevation (m)": "0.0"
+      }
+    }
+  ],
+  "pipes": [
+    {
+      "id": 1,
+      "node_out_id": 1,
+      "node_in_id": 2,
+      "diameter_m": 0.5,
+      "length_m": 600.0,
+      "manning": 0.0116,
+      "wave_speed": 1200.0,
+      "wave_speed_design": 1200.0,
+      "H_to": 150.0,
+      "Q_to": 0.477,
+      "N": 61
+    },
+    {
+      "id": 2,
+      "node_out_id": 2,
+      "node_in_id": 3,
+      "diameter_m": 10.0,
+      "length_m": 20.0,
+      "manning": 0.0,
+      "wave_speed": 1200.0,
+      "wave_speed_design": 1200.0,
+      "H_to": 0.0,
+      "Q_to": 0.477,
+      "N": 3
+    }
+  ]
+}

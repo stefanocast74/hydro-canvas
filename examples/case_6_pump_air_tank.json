@@ -1,0 +1,110 @@
+{
+  "metadata": {
+    "version": "1.0",
+    "description": "Hydraulic network model",
+    "mesh_dt": 0.002325581395348837
+  },
+  "nodes": [
+    {
+      "id": 1,
+      "type": "WaterTank",
+      "name": "SuctionReservoir",
+      "x": 200.0,
+      "y": 250.0,
+      "properties": {
+        "Water Level (m.asl)": "3.0",
+        "Elevation (m)": "3.0"
+      }
+    },
+    {
+      "id": 2,
+      "type": "Pump",
+      "name": "Pump_2",
+      "x": 350.0,
+      "y": 250.0,
+      "properties": {
+        "Rated Flow (m³/s)": "0.03194",
+        "Rated Head (m)": "115.0",
+        "Best Efficiency": "0.90",
+        "Specific speed Ns": "15.7",
+        "Elevation (m)": "2.0",
+        "Rated Speed (rpm)": "1760",
+        "Init. Speed (rpm)": "1760",
+        "Inertia J [kg·m²]": "1.05",
+        "Transient Type": "1",
+        "t start (s)": "0.0",
+        "Speed ramp (rpm/s)": "0.0",
+        "check_valve": false
+      }
+    },
+    {
+      "id": 3,
+      "type": "AirTank",
+      "name": "AirTank_3",
+      "x": 494.0,
+      "y": 251.0,
+      "properties": {
+        "Initial Zo (m.asl)": "2.1",
+        "Elevation (m)": "2.0",
+        "A_tank (m²)": "1.0",
+        "n_poly (-)": "1.2",
+        "V_tank (m³)": "0.01416",
+        "A_orif (m²)": "0.007854",
+        "K_in (-)": "0.0",
+        "K_out (-)": "0.0"
+      }
+    },
+    {
+      "id": 4,
+      "type": "WaterTank",
+      "name": "DeliveryReservoir",
+      "x": 682.0,
+      "y": 141.0,
+      "properties": {
+        "Water Level (m.asl)": "61.0",
+        "Elevation (m)": "61.0"
+      }
+    }
+  ],
+  "pipes": [
+    {
+      "id": 1,
+      "node_out_id": 1,
+      "node_in_id": 2,
+      "diameter_m": 0.10226,
+      "length_m": 6.0,
+      "manning": 0.01,
+      "wave_speed": 1290.0,
+      "wave_speed_design": 1290.0,
+      "H_to": 3.0,
+      "Q_to": 0.03194,
+      "N": 3
+    },
+    {
+      "id": 2,
+      "node_out_id": 2,
+      "node_in_id": 3,
+      "diameter_m": 0.10226,
+      "length_m": 12.0,
+      "manning": 0.01,
+      "wave_speed": 1290.0,
+      "wave_speed_design": 1290.0,
+      "H_to": 61.0,
+      "Q_to": 0.03194,
+      "N": 5
+    },
+    {
+      "id": 3,
+      "node_out_id": 3,
+      "node_in_id": 4,
+      "diameter_m": 0.10226,
+      "length_m": 288.0,
+      "manning": 0.01,
+      "wave_speed": 1290.0,
+      "wave_speed_design": 1290.0,
+      "H_to": 61.0,
+      "Q_to": 0.03194,
+      "N": 97
+    }
+  ]
+}

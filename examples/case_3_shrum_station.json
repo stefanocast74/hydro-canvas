@@ -1,0 +1,126 @@
+{
+  "metadata": {
+    "version": "1.0",
+    "description": "Hydraulic network model",
+    "mesh_dt": 0.014038461538461538
+  },
+  "nodes": [
+    {
+      "id": 1,
+      "type": "WaterTank",
+      "name": "WaterTank_1",
+      "x": 148.0,
+      "y": 143.0,
+      "properties": {
+        "Water Level (m.asl)": "671",
+        "Elevation (m)": "650"
+      }
+    },
+    {
+      "id": 2,
+      "type": "Junction",
+      "name": "Junction_2",
+      "x": 361.0,
+      "y": 144.0,
+      "properties": {
+        "Q_node (m³/s)": "0.0",
+        "Elevation (m)": "498"
+      }
+    },
+    {
+      "id": 3,
+      "type": "Turbine",
+      "name": "Turbine_4",
+      "x": 536.0,
+      "y": 358.0,
+      "properties": {
+        "Rated Flow (m³/s)": "164.0",
+        "Rated Head (m)": "152.4",
+        "Efficiency": "0.94",
+        "Elevation (m)": "498",
+        "Rated Speed (rpm)": "150",
+        "Ref. Diameter (m)": "4.86",
+        "Inertia J [kg m²]": "9270000",
+        "Transient Type": "1",
+        "t start (s)": "0.206",
+        "t ramp (s)": "0.1",
+        "± dP %": "0.01",
+        "Tg": "0.0",
+        "Tr": "0.0",
+        "Td": "0.0",
+        "bp": "0.0",
+        "hillchart": "Shrum_hillchart.xlsx",
+        "y_t_law": {
+          "t": [
+            0.0,
+            0.206,
+            4.0,
+            5.5,
+            7.5,
+            20.0
+          ],
+          "y": [
+            0.48,
+            0.48,
+            0.17,
+            0.05,
+            0.005,
+            0.005
+          ]
+        }
+      }
+    },
+    {
+      "id": 4,
+      "type": "WaterTank",
+      "name": "WaterTank_5",
+      "x": 699.0,
+      "y": 334.0,
+      "properties": {
+        "Water Level (m.asl)": "503.2",
+        "Elevation (m)": "503.2"
+      }
+    }
+  ],
+  "pipes": [
+    {
+      "id": 1,
+      "node_out_id": 1,
+      "node_in_id": 2,
+      "diameter_m": 5.49,
+      "length_m": 285.0,
+      "manning": 0.015,
+      "wave_speed": 1268.8356164383563,
+      "wave_speed_design": 1300.0,
+      "H_to": 671.0,
+      "Q_to": 106.0,
+      "N": 17
+    },
+    {
+      "id": 2,
+      "node_out_id": 3,
+      "node_in_id": 4,
+      "diameter_m": 10.0,
+      "length_m": 36.5,
+      "manning": 0.01,
+      "wave_speed": 1300.0,
+      "wave_speed_design": 1300.0,
+      "H_to": 503.0,
+      "Q_to": 106.0,
+      "N": 3
+    },
+    {
+      "id": 3,
+      "node_out_id": 2,
+      "node_in_id": 3,
+      "diameter_m": 4.9,
+      "length_m": 36.5,
+      "manning": 0.011,
+      "wave_speed": 1300.0,
+      "wave_speed_design": 1300.0,
+      "H_to": 671.0,
+      "Q_to": 100.0,
+      "N": 3
+    }
+  ]
+}
