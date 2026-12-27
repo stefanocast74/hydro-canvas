@@ -1,0 +1,30 @@
+cff-version: 1.2.0
+message: "If you use Hydro-Canvas in your work, please cite it using the metadata below."
+type: software
+title: "Hydro-Canvas"
+abstract: >-
+  Hydro-Canvas is a Python tool for the simulation of hydraulic transients
+  (water hammer, mass oscillation) in pipe networks using the Method of
+  Characteristics (MOC), with a graphical interface for building network
+  models and inspecting results.
+authors:
+  - family-names: "Castagnoli"
+    given-names: "Stefano"
+version: "1.0.0"
+license: MIT
+repository-code: "https://github.com/stefanocast74/hydro-canvas"
+keywords:
+  - hydraulic transients
+  - water hammer
+  - mass oscillation
+  - method of characteristics
+  - pipe networks
+  - hydropower
+references:
+  - type: article
+    title: "HyQ: A Free Software Tool to Explore Pressure Surges and Rotating Machinery Dynamics"
+    authors:
+      - family-names: "Castagnoli"
+        given-names: "Stefano"
+    doi: "10.5281/zenodo.24676416"
+    url: "https://zenodo.org/records/24676416"
